@@ -169,7 +169,7 @@ impl VectorStore {
             return Ok(0);
         }
 
-        println!("Inserting {} chunks...", chunks.len());
+        info_print!("Inserting {} chunks...", chunks.len());
 
         let mut wtxn = self.env.write_txn()?;
         let writer = Writer::new(self.vectors, 0, self.dimensions);
@@ -201,7 +201,7 @@ impl VectorStore {
         // Mark as not indexed (need to rebuild index after inserts)
         self.indexed = false;
 
-        println!("✔ Inserted {} chunks (IDs: {}-{})",
+        info_print!("✔ Inserted {} chunks (IDs: {}-{})",
             chunks.len(),
             self.next_id - chunks.len() as u32,
             self.next_id - 1
@@ -214,7 +214,7 @@ impl VectorStore {
     ///
     /// Must be called after inserting chunks and before searching
     pub fn build_index(&mut self) -> Result<()> {
-        println!(" Building vector index...");
+        info_print!(" Building vector index...");
 
         let mut wtxn = self.env.write_txn()?;
         let writer = Writer::new(self.vectors, 0, self.dimensions);
@@ -226,7 +226,7 @@ impl VectorStore {
 
         self.indexed = true;
 
-        println!("✔ Index built successfully");
+        info_print!("✔ Index built successfully");
         Ok(())
     }
 
@@ -412,7 +412,7 @@ impl VectorStore {
 
     /// Clear all data from the database
     pub fn clear(&mut self) -> Result<()> {
-        println!("  Clearing database...");
+        info_print!("  Clearing database...");
 
         let mut wtxn = self.env.write_txn()?;
 
@@ -427,7 +427,7 @@ impl VectorStore {
         self.next_id = 0;
         self.indexed = false;
 
-        println!("✔ Database cleared");
+        info_print!("✔ Database cleared");
         Ok(())
     }
 

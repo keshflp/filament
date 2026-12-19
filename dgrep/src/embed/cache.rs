@@ -1,3 +1,4 @@
+use crate::info_print;
 use super::batch::EmbeddedChunk;
 use crate::chunker::Chunk;
 use anyhow::Result;
@@ -133,7 +134,7 @@ impl CachedBatchEmbedder {
         let mut cache_indices = Vec::new();
 
         // Check cache first
-        println!(" Checking cache for {} chunks...", total);
+        info_print!(" Checking cache for {} chunks...", total);
         for (idx, chunk) in chunks.iter().enumerate() {
             if let Some(embedding) = self.cache.get(chunk) {
                 embedded_chunks.push(EmbeddedChunk::new(chunk.clone(), embedding));
@@ -146,7 +147,7 @@ impl CachedBatchEmbedder {
         let cached_count = embedded_chunks.len();
         let to_embed_count = chunks_to_embed.len();
 
-        println!(
+        info_print!(
             "   ✔ Found {} in cache, embedding {} new chunks",
             cached_count, to_embed_count
         );
@@ -167,7 +168,7 @@ impl CachedBatchEmbedder {
         // (Note: Current implementation maintains order naturally due to how we build the vec)
 
         let stats = self.cache.stats();
-        println!(
+        info_print!(
             "Cache stats: {} entries, {:.1}% hit rate",
             stats.size,
             stats.hit_rate() * 100.0

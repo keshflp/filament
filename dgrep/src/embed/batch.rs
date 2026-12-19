@@ -1,3 +1,4 @@
+use crate::info_print;
 use super::embedder::FastEmbedder;
 use crate::chunker::Chunk;
 use anyhow::Result;
@@ -94,7 +95,7 @@ impl BatchEmbedder {
         }
 
         let total = chunks.len();
-        println!("Embedding {} chunks (batch size: {})...", total, self.batch_size);
+        info_print!("Embedding {} chunks (batch size: {})...", total, self.batch_size);
 
         let start = std::time::Instant::now();
         let mut embedded_chunks = Vec::with_capacity(total);
@@ -104,7 +105,7 @@ impl BatchEmbedder {
             let batch_start = batch_idx * self.batch_size;
             let batch_end = (batch_start + chunk_batch.len()).min(total);
 
-            println!(
+            info_print!(
                 "   Batch {}/{}: chunks {}-{}",
                 batch_idx + 1,
                 (total + self.batch_size - 1) / self.batch_size,
@@ -128,7 +129,7 @@ impl BatchEmbedder {
         }
 
         let elapsed = start.elapsed();
-        println!(
+        info_print!(
             "✔ Embedded {} chunks in {:.2}s ({:.1} chunks/sec)",
             total,
             elapsed.as_secs_f32(),
