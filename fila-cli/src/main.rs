@@ -307,6 +307,8 @@ async fn run(cli: Cli) -> Result<()> {
         Command::Model(a) => a.format,
     };
     init_logging(cli.verbose, cli.quiet, format);
+    // dgrep prints progress to stdout; keep it out of quiet runs and JSON documents.
+    ::demongrep::output::set_quiet(cli.quiet || format == OutputFormat::Json);
 
     match cli.command {
         Command::Search(args) => run_search(&args).await,
